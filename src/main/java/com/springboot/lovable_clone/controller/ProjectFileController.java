@@ -2,7 +2,7 @@ package com.springboot.lovable_clone.controller;
 
 import com.springboot.lovable_clone.dto.project.FileContentResponse;
 import com.springboot.lovable_clone.dto.project.FileNode;
-import com.springboot.lovable_clone.service.FileService;
+import com.springboot.lovable_clone.service.ProjectFileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,9 +15,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/projects/{projectId}/files")
 @RequiredArgsConstructor
-public class FileController {
+public class ProjectFileController {
 
-    private final FileService fileService;
+    private final ProjectFileService fileService;
 
     @GetMapping
     public ResponseEntity<List<FileNode>> getFileTree(@PathVariable Long projectId) {

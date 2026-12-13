@@ -5,6 +5,7 @@ import com.springboot.lovable_clone.entity.ProjectMemberId;
 import com.springboot.lovable_clone.enums.ProjectRole;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -22,4 +23,11 @@ public interface ProjectMemberRepository extends JpaRepository<ProjectMember, Pr
             """
     )
     Optional<ProjectRole> findRoleByProjectIdAndUserId(Long projectId, Long userId);
+
+    @Query("""
+            SELECT COUNT(pm) FROM ProjectMember pm
+            WHERE pm.id.userId = :userId
+                AND pm.projectRole = 'OWNER'
+            """)
+    int countProjectsOwnedByUser(@Param("userId") Long userId);
 }

@@ -17,5 +17,29 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
 
+  ai:
+    openai:
+      api-key: ${OPENROUTER_API_KEY}
+      base-url: https://openrouter.ai/api/v1
+      chat:
+        options:
+          model: openrouter/free
+          temperature: 0.0
+
+
 jwt:
   secret-key: laksflksflkjdlfkjdoifjdkndskfnsljsfwusdjsfhksduaqkkwrlkNsf
+
+stripe:
+  api:
+    secret: ${STRIPE_API_KEY}
+  webhook:
+    secret: whsec_1929b0b0dce623e7741784e68d602471eaa3edccb22c5a6dc91140d1d363131c
+
+
+client.url: http://localhost:8080
+
+logging:
+  level:
+    org.springframework.ai:
+      chat.client: DEBUG

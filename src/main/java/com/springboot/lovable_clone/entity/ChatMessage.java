@@ -1,34 +1,45 @@
 package com.springboot.lovable_clone.entity;
 
 import com.springboot.lovable_clone.enums.MessageRole;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.persistence.*;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
 
+@Builder
+@Table(name = "chat_messages")
+@Entity
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
+@NoArgsConstructor
+@AllArgsConstructor
 public class ChatMessage {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    Project project;
-
-    User user;
-
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumns({
+            @JoinColumn(name = "project_id", referencedColumnName = "project_id", nullable = false),
+            @JoinColumn(name = "user_id", referencedColumnName = "user_id", nullable = false)
+    })
     ChatSession chatSession;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     MessageRole role;
 
+    @Column(columnDefinition = "text", nullable = false)
     String content;
 
-    String toolCalls; // Json array of tools called
+    @Builder.Default
+    Integer tokensUsed = 0;
 
-    Integer tokensUsed;
-
+    @CreationTimestamp
     Instant createdAt;
 
 }
